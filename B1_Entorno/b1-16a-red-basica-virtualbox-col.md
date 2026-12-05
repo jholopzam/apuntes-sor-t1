@@ -1,16 +1,17 @@
-b1-16a-red-basica-dos-windows-11-basico-cole
 
 - **Alumno:** Jhoseen lopez
 - **Bloque:** B1 — Entorno
 - **Fase / ejercicio:** B1.16a Básico
 - **Fecha de inicio:** 30/11/2026
-- **Fecha de entrega:** 4/12/2026
+- **Fecha de entrega:** 6/12/2026
 
 ---
 
 ## 🎯 Qué se pedía
 
-Importar en VirtualBox los dos Windows 11 Pro ya preparados (OVA) en la Red NAT B1_LAB, leer su configuración de red, conseguir ping en los dos sentidos y poner IP fija al servidor.
+Importar en VirtualBox los dos Windows 11 Pro ya preparados (OVA) en la Red NAT B1_LAB, leer su configuración de red, conseguir ping en los dos sentidos y poner IP fija al servidor. Ese era el plan A. 
+(Al no poder con las OVAS toco hacerlo al modo cani seria darle siguiente siguiente en cada pasa para instalar los Windows 11 Pro.)
+
 
 ## ⌨️ Comandos y pasos importantes
 
@@ -64,19 +65,45 @@ nada
 
 ## 🤔 Respuestas a las preguntas
 
-1. - **IP:** identifica mi equipo en la red. Si está mal o repetida, la comunicación falla.
-   - **Máscara:** indica qué equipos son vecinos. Si está mal, el equipo puede buscar fuera a un vecino, o al revés.
-   - **Puerta de enlace:** es la salida hacia otras redes. Si está mal, no se llega a Internet.
-   - **DNS:** traduce nombres a IP. Si está mal, no puedo entrar usando nombres como www.google.es.
-   - **DHCP:** reparte la configuración de red. Si falla, el equipo puede quedarse sin una configuración válida.
-2. Porque con IP fija la configuración la pongo yo a mano y ya no la entrega ningún servidor DHCP.
-3. El ping al cliente seguiría funcionando porque está en la misma red y no necesita puerta de enlace. `nslookup` fallaría si el DNS está fuera de la red 192.168.100.0/24, porque no habría salida para llegar a él.
-4. Mis máquinas y las de mi compañero tendrían las mismas MAC. Si están en la misma red, el DHCP podría darles la misma IP y la conexión fallaría.
-5. [CAMBIA el ejemplo por uno tuyo] Si me conecto a la wifi de una cafetería con el perfil público, la regla no se aplica y no permite que otros me hagan ping.
-6. ARP solo guarda las MAC de la red local. Google está fuera, así que los paquetes se entregan a la MAC de la puerta de enlace.
-7. El SID es el identificador interno de cada instalación de Windows, como [PON un ejemplo tuyo distinto del DNI]. El profesor selló la base con Sysprep (Generalizar) para que cada clon creara su propio SID.
-8. El OVA es como un DNI ya rellenado: importarlo dos veces o clonar la máquina copia el mismo SID. La base sellada era el impreso en blanco. En esta práctica el ping funcionaría y `whoami /user` mostraría SID iguales; en B1.16b la carpeta compartida diría que la contraseña no es válida.
-9. Porque la red es configuración de mi VirtualBox y no de la máquina. Se crea antes para que las tarjetas de los OVA tengan una red B1_LAB a la que conectarse.
+**1. ¿Por qué Windows 11 exige EFI y TPM, y qué pasaría si no los activas?**
+
+Por seguridad. EFI permite el arranque seguro, que comprueba que no se cargue nada manipulado al encender, y el TPM 2.0 guarda claves de cifrado. Si no los activo, el instalador normalmente se detiene y dice que el equipo no puede ejecutar Windows 11.
+
+**2. ¿Por qué se instala Windows con el cable desconectado? ¿Qué te ahorras?**
+
+Para que no descargue actualizaciones ni apps durante la instalación. Me ahorro tiempo y datos, es más fácil crear una cuenta local, la máquina queda limpia y se evitan fallos de Sysprep.
+
+**3. Explica con tus palabras los cinco datos de red, con el ejemplo de tu tabla.**
+
+- **IP** [t[[]]u IP]: identifica a mi equipo en la red.
+- **Máscara** [tu máscara]: indica qué equipos están en mi misma red.
+- **Puerta de enlace** [tu puerta]: por donde salgo a otras redes e Internet.
+- **DNS** [tu DNS]: traduce nombres como [www.google.es](http://www.google.es) a direcciones IP.
+- **Servidor DHCP** [tu DHCP]: me da la configuración automáticamente.
+
+**4. ¿Por qué la puerta de enlace es la .1 en esta red?**
+
+Porque VirtualBox asigna la .1 al router virtual de la Red NAT: 192.168.100.1. En otras redes puede ser otra.
+
+**5. Has clonado una máquina en vez de instalar dos veces. ¿Qué comprobación lo detecta, y qué fallará después?**
+
+Con `whoami /user` en las dos: si el SID del equipo es igual, son gemelas (pasa al clonar sin Sysprep). El ping funcionará, pero fallarán las carpetas compartidas, las impresoras o el escritorio remoto, con errores como "la contraseña no es válida".
+
+**6. ¿Por qué el ping falla la primera vez, si las dos máquinas están bien conectadas?**
+
+Porque el firewall de Windows bloquea por defecto el ping que llega. Se soluciona poniendo la red como privada y permitiendo ICMPv4 en ese perfil.
+
+**7. ¿Qué cambia en la tarjeta del servidor después del Paso 8? Mira las líneas «DHCP habilitado» y «Servidor DHCP».**
+
+"DHCP habilitado" pasa de Sí a No y la línea "Servidor DHCP" desaparece, porque la IP la he puesto yo a mano.
+
+**8. ¿Por qué el servidor lleva IP fija y el cliente no?**
+
+Porque los demás tienen que encontrar el servidor siempre en la misma dirección. El cliente es el que pide los servicios, así que su IP puede cambiar.
+
+**9. En una empresa, ¿qué equipos llevarían IP fija y cuáles DHCP? Explícalo con el caso de la gestoría.**
+
+IP fija: el ordenador de la jefa, que tiene las carpetas de clientes, la impresora de red y el router. DHCP: el ordenador de la administrativa, los portátiles y los móviles.
 
 ## 🔗 Enlaces
 
