@@ -47,15 +47,15 @@ Lo hice con las ventanas; usé comandos donde no hay ventana.
 
 ### Tabla de red
 
-| Dato                   | `W11-SRV`                                       | `W11-CLI`                                     |
-| :--------------------- | :---------------------------------------------- | :-------------------------------------------- |
-| SID del equipo         | S-1-5-21-1594276760-2885898813-1044-757917-1001 | S-1-5-21-4089146859-3882491105-810667344-1001 |
-| Dirección IP           | 192.168.100.4(PREFERIDO)                        | 192.168.100.3(PREFERIDO)                      |
-| Máscara                | 255.255.255.0                                   | 255.255.255.0                                 |
-| Puerta de enlace       | 192.168.100.1                                   | 192.168.100.1                                 |
-| Servidor DNS           | 10.239.3.8                                      | 10.239.3.7                                    |
-| Servidor DHCP          | 192.168.100.2                                   | 192.168.100.2                                 |
-| Dirección física (MAC) | 08-0027-F4-AA-73                                | 08-00-27-42-CC-18                             |
+| Dato                   | `W11-SRV`                       | `W11-CLI`                        |
+| :--------------------- | :------------------------------ | :------------------------------- |
+| SID del equipo         | 905061184-2057827207-1072853504 | 2264772801-2739536618-1909353950 |
+| Dirección IP           | 192.168.100.6                   | 192.168.100.5                    |
+| Máscara                | 255.255.255.0                   | 255.255.255.0                    |
+| Puerta de enlace       | 192.168.100.1                   | 192.168.100.1                    |
+| Servidor DNS           | `100.100.1.1`, `100.90.1.1`     | `100.100.1.1`, `100.90.1.1`      |
+| Servidor DHCP          | `192.168.100.2`                 | 192.168.100.2                    |
+| Dirección física (MAC) | 08-00-27-2B-B0-97               | 08-00-27-53-7F-A5                |
 
 Los datos DHCP son los anteriores a poner la IP fija. IP fija final del servidor: 
 
@@ -107,11 +107,9 @@ IP fija: el ordenador de la jefa, que tiene las carpetas de clientes, la impreso
 
 ## 🔗 Enlaces
 
-- **Vídeo de esta fase:** B1.16a Básico Cole · Red básica entre dos Windows 11
-- **Parte 1:** https://youtu.be/cg-fw027cLw
-- **Parte 2:** https://youtu.be/bcgP01IIwm0
+- **Vídeo de esta fase:** B1.16a Básico Cole · Red básica entre dos Windows 11 https://youtu.be/hOqFpQ57wEY
 - **Playlist:** B1_Entorno https://www.youtube.com/playlist?list=PLTcjI5V7U6eM
 
 ## 💭 Dudas / a repasar
 
-- NINGUNA
+- practicarlo para hacer sin la guía 
