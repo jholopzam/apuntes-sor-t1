@@ -57,29 +57,29 @@ Configurar los permisos NTFS de `C:\Compartida` en `W11-SRV` para que `juan` y `
     
     Porque deshabilitar la herencia no elimina automáticamente los permisos que ya tenía la carpeta. Al convertir los permisos heredados en explícitos, estos permanecen en la lista. Por eso también hay que quitar los grupos `Usuarios` y `Usuarios autentificados`, ya que María pertenece a ellos y podría seguir teniendo permisos para borrar archivos.
     
-2. **Recurso compartido en** _**Todos: control total**_ **(por qué no borra** `**maria**` **y qué pasaría con** `**juan**` **si fuera** _**Todos: leer**_**):**
+1. **Recurso compartido en** _**Todos: control total**_ **(por qué no borra** `maria` **y qué pasaría con** `juan si fuera _Todos: leer_):
     
     María no puede borrar porque los permisos NTFS son más restrictivos y solamente tiene Lectura y ejecución. Windows aplica el permiso más restrictivo entre el recurso compartido y NTFS.
     
     Si cambiáramos el recurso compartido a Todos: Leer, Juan tampoco podría crear ni borrar archivos desde la red, aunque tuviera permisos de Modificar en NTFS.
     
-3. **Ejemplo real en el que convendría que** `**ana**` **ni siquiera supiera que** `**Compartida**` **existe:**
+2. **Ejemplo real en el que convendría que** `ana ni siquiera supiera que `Compartida` existe:
     
     En una empresa puede existir una carpeta con información confidencial de clientes, como documentos personales, datos bancarios o contratos. Si una persona de mantenimiento informático no necesita acceder a esa información, sería mejor que ni siquiera pudiera ver que existe esa carpeta, para proteger la privacidad de los clientes.
     
-4. **Cómo organizar mejor la entrada de tres becarios más como** `**maria**`**:**
+3. **Cómo organizar mejor la entrada de tres becarios más como** `maria:
     
     Lo mejor sería crear un grupo llamado `Becarios` e introducir dentro a María y a los tres nuevos becarios. Después se asignarían al grupo los permisos de Lectura y ejecución.
     
     Así, cuando entre un nuevo becario, solamente habría que añadirlo al grupo, sin tener que modificar los permisos de la carpeta cada vez.
     
-5. **Comparación entre la tabla de predicción y la de resultado:**
+4. **Comparación entre la tabla de predicción y la de resultado:**
     
     Según los permisos configurados, la predicción coincide con los resultados esperados. Juan y Pedro pueden leer, crear y borrar archivos porque tienen Modificar. María solamente puede leerlos, y Ana puede ver que existe el recurso compartido, pero no puede entrar.
     
     Lo más importante de esta práctica es comprender que cada usuario tiene unos permisos diferentes según el trabajo que realiza y que un acceso denegado también demuestra que la seguridad está funcionando correctamente.
     
-6. **Por qué** `**Administradores**` **y** `**SYSTEM**` **deben estar siempre en una carpeta de datos:**
+5. **Por qué** `Administradores` **y** `SYSTEM` **deben estar siempre en una carpeta de datos:**
     
     Administradores necesita Control total para poder gestionar la carpeta, modificar permisos y solucionar problemas cuando sea necesario.
     SYSTEM también necesita Control total porque es una cuenta interna de Windows utilizada por servicios del sistema, como las copias de seguridad y otras tareas de mantenimiento. Si se eliminan estos permisos, pueden aparecer problemas para administrar o mantener correctamente la carpeta.
@@ -87,7 +87,7 @@ Configurar los permisos NTFS de `C:\Compartida` en `W11-SRV` para que `juan` y `
 ## 🔗 Enlaces
 
 - **Vídeo de esta fase:** https://youtu.be/xmpfVPqUHtI
-- **Playlist:** B1_Entorno 
+- **Playlist:** B1_Entorno https://youtube.com/playlist?list=PLTcjI5V7U6eM&si=LKOkVhVAY2K2eh4q
 
 ## 💭 Dudas / a repasar
 

@@ -58,11 +58,3 @@ nada
 ## 💭 Dudas / a repasar
 
 - (lo que no te ha quedado claro)
-
-> | Usuario | Qué hace | ¿Le ha dejado? |
-> | :--- | :--- | :--- |
-> | juan | | |
-> | pedro | | |
-> | maria | | |
-> | ana | | |
->
